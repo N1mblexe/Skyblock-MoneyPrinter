@@ -129,7 +129,7 @@ describe('acceptanceFailures', () => {
 
   it('passes at the limits', () => {
     expect(acceptanceFailures(pass)).toEqual([]);
-    expect(LIMITS).toMatchObject({ shopRecipes: 60, george: 100, ahOutput: 400, bytes: 600 * 1024 });
+    expect(LIMITS).toMatchObject({ shopRecipes: 60, george: 100, ahOutput: 400, bytes: 640 * 1024 });
   });
 
   it('reports every failed check', () => {

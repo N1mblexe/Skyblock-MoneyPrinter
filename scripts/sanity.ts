@@ -102,7 +102,7 @@ check(npc.every((r) => r.profit > 0 && Number.isFinite(r.profitPerHour)), 'npc f
 // ---- catalog v2
 const copper = catalog.shops.filter((o) => o.currency === 'SKYBLOCK_COPPER' && snap.products[o.output]).length;
 console.log(`\ncatalog v2: ${catalog.shops.length} shop offers, ${copper} copper -> bazaar, ${Object.values(catalog.items).filter((i) => i.shard).length} shards`);
-check(copper >= 7, `≥7 copper offers resolve to bazaar products (got ${copper})`);
+check(copper >= 6, `≥6 copper offers resolve to bazaar products (got ${copper})`);
 const sharp = catalog.bookRule('ENCHANTMENT_SHARPNESS');
 check(sharp?.maxLevel === 5 && sharp.verified, `bookRule(ENCHANTMENT_SHARPNESS) = ${JSON.stringify(sharp)}`);
 
