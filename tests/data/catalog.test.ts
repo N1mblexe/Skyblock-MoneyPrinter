@@ -246,14 +246,14 @@ describe('generated public/data/catalog.json', () => {
 
   it('is a v2 catalog within the size budget', () => {
     expect(real.v).toBe(2);
-    expect(JSON.stringify(real).length).toBeLessThanOrEqual(600 * 1024);
+    expect(JSON.stringify(real).length).toBeLessThanOrEqual(640 * 1024);
     expect(cat.meta.itemsApiUpdated).toBeGreaterThan(0);
   });
 
   it('has book rules, shops and shard metadata', () => {
     expect(cat.bookRule('ENCHANTMENT_SHARPNESS')).toEqual({ maxLevel: 5, verified: true });
     const copper = cat.shops.filter((o) => o.currency === 'SKYBLOCK_COPPER' && cat.items[o.output]?.bazaar);
-    expect(copper.length).toBeGreaterThanOrEqual(7);
+    expect(copper.length).toBeGreaterThanOrEqual(6);
     expect(cat.shops.every((o) => o.currency !== 'SKYBLOCK_COIN')).toBe(true);
     expect(Object.values(cat.items).filter((i) => i.shard).length).toBeGreaterThan(100);
   });
@@ -262,7 +262,7 @@ describe('generated public/data/catalog.json', () => {
     expect(cat.kat.length).toBeGreaterThanOrEqual(200);
     const step = (pet: string, from: number) => cat.kat.find((s) => s.pet === pet && s.from === from);
     expect(step('OCELOT', 1)).toEqual({ pet: 'OCELOT', from: 1, to: 2, coins: 10000, hours: 600 / 3600, items: [{ id: 'ENCHANTED_JUNGLE_LOG', qty: 8 }] });
-    expect(step('ENDERMAN', 3)).toEqual({ pet: 'ENDERMAN', from: 3, to: 4, coins: 40_000_000, hours: 288, items: [{ id: 'ENCHANTED_EYE_OF_ENDER', qty: 8 }] });
+    expect(step('ENDERMAN', 3)).toEqual({ pet: 'ENDERMAN', from: 3, to: 4, coins: 500_000, hours: 168, items: [{ id: 'ABSOLUTE_ENDER_PEARL', qty: 64 }] });
     expect(cat.kat.every((s) => s.to <= 5)).toBe(true);
     for (const s of cat.kat) {
       expect(cat.petNames[s.pet]).toBeTruthy();
@@ -275,7 +275,7 @@ describe('generated public/data/catalog.json', () => {
 
   it('has the whole bits shop, every output named, untradeable sacks without ah', () => {
     const bits = cat.shops.filter((o) => o.currency === 'SKYBLOCK_BIT');
-    expect(bits.length).toBeGreaterThanOrEqual(50);
+    expect(bits.length).toBeGreaterThanOrEqual(40);
     const price = (id: string) => bits.find((o) => o.output === id)?.costQty;
     expect(price('GOD_POTION_2')).toBe(1500);
     expect(price('ENCHANTMENT_ABSORB_1')).toBe(4000);

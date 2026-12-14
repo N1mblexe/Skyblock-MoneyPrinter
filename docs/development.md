@@ -57,7 +57,7 @@ The build scripts cache their downloads in `.cache/`. To use another directory, 
 
 ## Catalog
 
-`npm run data` writes `public/data/catalog.json` (`scripts/build-data.ts`, with the pure parts in `scripts/lib/`). It fails when a check in `scripts/lib/acceptance.ts` (`LIMITS`) fails, for example fewer than 60 shop recipes, 100 George prices or 400 recipes with an auctionable non-bazaar output, or a file over 600 KB.
+`npm run data` writes `public/data/catalog.json` (`scripts/build-data.ts`, with the pure parts in `scripts/lib/`). It fails when a check in `scripts/lib/acceptance.ts` (`LIMITS`) fails, for example fewer than 60 shop recipes, 100 George prices or 400 recipes with an auctionable non-bazaar output, or a file over 640 KB.
 
 Recipes are selected by `selectRecipes` (`scripts/lib/selection.ts`), first matching rule wins:
 

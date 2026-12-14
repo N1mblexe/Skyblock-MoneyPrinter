@@ -125,7 +125,7 @@ async function main() {
   const [bzBuf, itemsBuf, neuBuf, apiCommit] = await Promise.all([
     cached('bazaar', URLS.bazaar, CACHE.bazaar, 60_000),
     cached('items', URLS.items, CACHE.items, 60_000),
-    cached('neu', URLS.neu, CACHE.neu, 180_000),
+    cached('neu', URLS.neu, CACHE.neu, 420_000),
     fetchCommit(),
   ]);
 

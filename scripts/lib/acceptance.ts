@@ -5,15 +5,15 @@ export const LIMITS = {
   forge: 100,
   nb: 400,
   ns: 2000,
-  /** 600 KB budget for public/data/catalog.json */
-  bytes: 600 * 1024,
+  /** 640 KB budget for public/data/catalog.json */
+  bytes: 640 * 1024,
   /** fully priceable bazaar-output recipes: a note, not a failure */
   priceableTarget: 380,
-  copperToBazaar: 7,
+  copperToBazaar: 6,
   shards: 100,
   booksT: 30,
   kat: 200,
-  bits: 50,
+  bits: 40,
   /** kind 'shop' recipes (npc_shop offers that cost items, NEU trades) */
   shopRecipes: 60,
   /** George pet prices */

@@ -77,7 +77,7 @@ export type SelectReason = 'bazaar' | 'forge' | 'shop' | 'ah' | 'subcraft';
  *  - `ah`: craft recipes for an auctionable non-bazaar output with a rarity (`hasRarity`; vanilla items such as fences
  *    and dyes are not AH goods) whose every input is priceable at runtime: a bazaar product, NPC-buyable, or made by a
  *    recipe of such inputs within `depth` levels (`makePriceable`). AH-priced ingredients do not count: with them the
- *    catalog grows past its 600 KB budget (about 1,630 recipes, 700 KB+);
+ *    catalog grows past its 640 KB budget (about 1,630 recipes, 700 KB+);
  *  - `subcraft`: every recipe for an input of an included recipe that is not a bazaar product (NPC-buyable inputs too,
  *    since crafting can be cheaper), breadth first, `depth` levels down.
  */
